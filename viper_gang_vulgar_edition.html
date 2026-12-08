@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080507">
+<title>VIPER GANG | অন্ধকার সাম্রাজ্য</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap');
+:root{--bg:#080507;--panel:#12090d;--red:#e00037;--red2:#79001d;--white:#f7eeee;--muted:#b9a8ae;--line:#451323}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--white);font-family:'Hind Siliguri',sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 0%,#65001935,transparent 50%),repeating-linear-gradient(120deg,transparent 0 125px,#ffffff03 126px 127px)}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+.wrap{width:min(1080px,calc(100% - 34px));margin:auto}
+header{position:sticky;top:0;z-index:10;background:#080507ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{width:43px;height:43px;display:grid;place-items:center;border:1px solid #f02a4e;background:radial-gradient(circle,#4b0014,#090507 68%);clip-path:polygon(50% 0,92% 17%,100% 55%,75% 100%,25% 100%,0 55%,8% 17%);filter:drop-shadow(0 0 8px #e00036)}
+.logo span{font-size:25px;color:#ff244e;text-shadow:0 0 12px #ff003b}
+.brand strong{display:block;font:700 23px Oswald,sans-serif;letter-spacing:2px}
+.brand small{display:block;color:#d14a65;font-size:9px;letter-spacing:2.5px}
+.navlinks{display:flex;gap:22px;font-size:14px;font-weight:700;color:#dfd1d5}
+.navlinks a:hover{color:#ff4568}
+.menu{display:none;background:#17090e;border:1px solid #702039;color:#fff;padding:7px 11px}
+.hero{min-height:540px;display:flex;align-items:center;position:relative;overflow:hidden;background:linear-gradient(90deg,#080507 0%,#080507e8 50%,#08050766 100%),radial-gradient(ellipse at 82% 48%,#9d002c55,transparent 42%),linear-gradient(140deg,#21000b,#080507 65%)}
+.hero:after{content:"☠";position:absolute;right:7%;top:5%;font-size:clamp(190px,34vw,420px);color:#ff123012;text-shadow:0 0 65px #bd002d22;transform:rotate(-12deg);pointer-events:none}
+.hero-content{position:relative;z-index:1;padding:78px 0;max-width:700px}
+.kicker{color:#ff4568;font-weight:800;letter-spacing:3px;font-size:12px}
+h1{font:700 clamp(64px,12vw,128px)/.88 Oswald,sans-serif;letter-spacing:-3px;margin:22px 0 8px;text-shadow:4px 4px 0 #510014,0 0 28px #c0003566}
+h1 span{display:block;color:var(--red)}
+.sub{font-size:clamp(22px,4vw,34px);font-weight:800;letter-spacing:2px;color:#f4dce2}
+.code{color:#ff365b;font-size:16px;font-weight:800;letter-spacing:4px;margin:17px 0}
+.hero-desc{color:#c9b9be;font-size:16px;line-height:1.8;max-width:480px;margin:18px 0 0}
+.btn{border:1px solid #ec1744;background:linear-gradient(135deg,#d0002b,#690018);color:#fff;padding:10px 18px;font-weight:800;border-radius:3px;box-shadow:0 0 18px #b0002633;transition:.2s;cursor:pointer}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 22px #f0004d66}
+.btn.alt{background:#10080b;border-color:#6c1a30}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+section{padding:62px 0;border-bottom:1px solid #291018}
+.section-head{margin-bottom:22px}
+.section-head small{color:#ff4568;font-weight:800;letter-spacing:2px}
+.section-head h2{font-size:clamp(29px,5vw,43px);line-height:1.15;margin:5px 0 7px}
+.section-head p{color:var(--muted);margin:0}
+.quote-panel{position:relative;overflow:hidden;text-align:center;padding:32px 24px;background:linear-gradient(130deg,#21000d,#0b0709 65%);border:1px solid #78132d;box-shadow:0 0 28px #9c002322,inset 0 0 30px #a0002022}
+.quote-label{font:600 11px Oswald,sans-serif;letter-spacing:3px;color:#ff5574}
+.quote-mark{font-size:35px;color:#ff4568;line-height:1;margin:12px 0 2px}
+.quote-text{min-height:94px;display:grid;place-items:center;font-size:clamp(23px,4.2vw,35px);font-weight:800;line-height:1.5;color:#fff;text-shadow:0 0 7px #ff1748,0 0 18px #b00030;animation:quoteGlow 2.2s ease-in-out infinite alternate}
+@keyframes quoteGlow{to{text-shadow:0 0 10px #ff1748,0 0 26px #d0003b}}
+.quote-by{color:#ff718b;font-size:12px;margin-top:8px}
+.quote-controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px}
+.auto-note{font-size:11px;color:#927c84;margin-top:14px}
+.door{max-width:650px;margin:auto;text-align:center;padding:30px 22px;background:radial-gradient(ellipse at center,#350012,#11070b 72%);border:1px solid #78132d;box-shadow:inset 0 0 45px #d0002b18}
+.door-icon{font-size:48px;color:#ff315b;text-shadow:0 0 18px #f0003c}
+.door h3{font-size:26px;margin:4px 0}
+.door p{color:#c7b5bb;margin:5px 0 15px}
+.door input{width:min(260px,100%);background:#080507;border:1px solid #712039;color:#fff;padding:11px 13px;text-align:center;letter-spacing:3px;outline:none}
+.door input:focus{border-color:#ff315b;box-shadow:0 0 12px #d0003b55}
+.door .btn{margin-left:6px}
+#doorMsg{min-height:26px;color:#ff8197;margin:15px 0 0}
+footer{padding:28px 0;background:#050304;color:#b9a8ae}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.foot strong{font:700 26px Oswald;color:#fff;letter-spacing:2px}
+.foot strong span{color:var(--red)}
+.tiny{font-size:11px;color:#846d75;margin-top:5px}
+
+#join{padding:78px 0 88px;background:linear-gradient(180deg,#080507,#16060c 55%,#080507)}
+.join-card{max-width:620px;margin:0 auto;padding:34px 28px;text-align:center;background:linear-gradient(145deg,#1c0a11,#0d070a);border:1px solid #7b1733;border-radius:18px;box-shadow:0 0 35px #b0003022}
+.join-mark{font-size:42px;color:#ff315b;text-shadow:0 0 18px #e00037;margin-bottom:8px}
+.join-card h3{font-size:27px;margin:8px 0;color:#fff}
+.join-card>p{color:var(--muted);line-height:1.7}
+#joinForm{display:grid;gap:12px;margin-top:22px}
+#joinForm input,#joinForm textarea{width:100%;padding:14px 15px;background:#080507;border:1px solid #592033;border-radius:9px;color:#fff;outline:none}
+#joinForm input:focus,#joinForm textarea:focus{border-color:#ff315b;box-shadow:0 0 0 3px #e0003722}
+#joinForm textarea{resize:vertical}
+#joinForm .btn{justify-self:center;cursor:pointer}
+.join-note{font-size:13px!important;color:#e5a9b8!important;min-height:22px}
+
+@media(max-width:700px){
+ nav{height:66px}.navlinks{display:none;position:absolute;top:66px;left:0;right:0;background:#090507;flex-direction:column;padding:17px 22px;border-bottom:1px solid #53152a}.navlinks.open{display:flex}.menu{display:block}
+ .hero{min-height:510px}.hero:after{right:-22%;top:25%;font-size:250px}.hero-content{padding:65px 0}
+ section{padding:48px 0}.door .btn{margin:10px 0 0}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><nav class="wrap">
+<a class="brand" href="#home"><div class="logo"><span>☠</span></div><div><strong>VIPER GANG</strong><small>অন্ধকার সাম্রাজ্য</small></div></a>
+<div class="navlinks" id="navlinks"><a href="#home">হোম</a><a href="#quotes">উক্তির ভাণ্ডার</a><a href="#secret">রহস্যের দরজা</a></div>
+<button class="menu" id="menu" aria-label="মেনু খুলুন">☰</button>
+</nav></header>
+
+<main>
+<section class="hero" id="home"><div class="wrap hero-content">
+<div class="kicker">⚠ প্রবেশের আগে নিজের সাহস যাচাই করুন ⚠</div>
+<h1>VIPER <span>GANG</span></h1>
+<div class="sub">অন্ধকার সাম্রাজ্য</div>
+<div class="code">☠ AUR:-999 ☠</div>
+<p class="hero-desc">এটা VIPER GANG—এখানে আড্ডা হবে ঝাল, কথার প্যাঁচ হবে কড়া, আর ফাজলামির কোনো বাপ-দাদার সীমা নাই!</p>
+<div class="actions"><a class="btn" href="#quotes">উক্তি দেখুন ↓</a><a class="btn alt" href="#secret">রহস্যের দরজা খুলুন</a></div>
+</div></section>
+
+<section id="quotes"><div class="wrap">
+<div class="section-head"><small>HELL ZONE · QUOTE STREAM</small><h2>আগুন ঝরা উক্তি</h2><p>গালির ঝড়, ফাজলামি আর কড়া কড়া ডায়লগ—৫ সেকেন্ড পরপর নতুন মাল হাজির!</p></div>
+<div class="quote-panel">
+<div class="quote-label">VIPER GANG · LIVE QUOTE</div>
+<div class="quote-mark">❝</div>
+<div class="quote-text" id="quoteText" aria-live="polite">খানকির পোলা জায়গা মতো আইসস</div>
+<div class="quote-by" id="quoteBy">— VIPER আর্কাইভ</div>
+<div class="quote-controls"><button class="btn" id="nextQuote">পরের উক্তি ↻</button><button class="btn alt" id="copyQuote">কপি করুন</button></div>
+<div class="auto-note">● AUTO-PLAY চালু · প্রতি ৫ সেকেন্ডে নতুন উক্তি</div>
+</div>
+</div></section>
+
+<section id="secret"><div class="wrap">
+<div class="section-head"><small>SECRET ACCESS · AUR:-999</small><h2>রহস্যের দরজা</h2><p>কোড জানা থাকলে ঢোক, না জানলে বাইরে দাঁড়িয়ে ভাব মারাস না!</p></div>
+<div class="door">
+<div class="door-icon">☠</div>
+<h3>প্রবেশ সংকেত দিন</h3>
+<p>ইঙ্গিত: VIPER GANG-এর গোপন কোড</p>
+<input id="secretCode" type="password" placeholder="গোপন সংকেত" maxlength="20" autocomplete="off">
+<button class="btn" id="unlock">দরজা খুলুন</button>
+<p id="doorMsg" aria-live="polite"></p>
+</div>
+</div></section>
+
+<section id="join"><div class="wrap">
+<div class="section-head"><small>JOIN THE CREW · VIPER GANG</small><h2>গ্যাং এ যোগ দিন</h2><p>গ্যাংয়ে ঢুকতে চাইলে নাম লিখে আবেদন কর—দেখি কত বড় ফাজিল!</p></div>
+<div class="join-card">
+<div class="join-mark">☠</div>
+<h3>কী রে, তুইও কি এই পাগল গ্যাংয়ের মাল?</h3>
+<p>নাম লিখে দে, চাইলে নিজের ঢংও দেখাস। তারপর আবেদনটা অ্যাডমিনের কাছে পাঠিয়ে দে!</p>
+<form id="joinForm">
+<input id="joinName" type="text" placeholder="আপনার নাম / Nickname" maxlength="40" required>
+<textarea id="joinReason" placeholder="কেন VIPER GANG-এ যোগ দিতে চান? (ঐচ্ছিক)" maxlength="180" rows="3"></textarea>
+<button class="btn" type="submit">গ্যাং এ যোগ দিন ☠</button>
+</form>
+<p class="join-note" id="joinMsg" aria-live="polite">আবেদনটি শেয়ার করার আগে নিজের তথ্য দেখে নিন।</p>
+</div>
+</div></section>
+
+</main>
+
+<footer><div class="wrap foot">
+<div><strong>VIPER <span>GANG</span></strong><div class="tiny">☠ AUR:-999 ☠ · বন্ধুত্ব • পাগলামি • স্মৃতি</div></div>
+<div class="tiny">একটি অনানুষ্ঠানিক কমিউনিটি প্রকল্প · ২০২৬</div>
+</div></footer>
+
+<script>
+const quotes = [
+  ['খানকির পোলা জায়গা মতো আইসস','VIPER GANG'],
+  ['শালার বাচ্চা, এত ভাব দেখাস কেন? তোর ভাবের দাম তো ফকিরের পকেটের ফুটো পয়সার চেয়েও কম!','গালাগালি বিভাগ'],
+  ['হারামজাদা, তোর বুদ্ধি দেখে গাধাও নিজেরে জিনিয়াস ভাবে!','গালাগালি বিভাগ'],
+  ['চুপ কর শালা, তোর মুখ খুললেই মনে হয় মাইকের তারে শর্ট সার্কিট হইছে!','ঝাড়ি বিভাগ'],
+  ['ওই গাধার বাচ্চা, আগে নিজের অবস্থা সামলা, তারপর দুনিয়াকে জ্ঞান দিতে আসিস!','গালাগালি বিভাগ'],
+  ['শালার শালা, তোর প্ল্যান শুনে Google Maps-ও কয়—ভাই, আমি এই ঝামেলায় নাই!','হাসির গালি বিভাগ'],
+  ['তোর ভাব দেখে মনে হয় রাজা, আর কাজকর্ম দেখে মনে হয় রাজ্যের হারানো বলদ!','VIPER আর্কাইভ'],
+  ['হারামির হাড্ডি, এত পাকনামি করিস না—তোর চালাকি পাড়ার বিড়ালও ধরে ফেলবে!','ঝাঁঝালো বিভাগ'],
+  ['শালা, তোর মাথায় বুদ্ধি ঢুকতে গেলে আগে অনুমতি নিতে হয় নাকি?','গালাগালি বিভাগ'],
+  ['ওই বদমাইশ, তোর কনফিডেন্স আকাশে আর যোগ্যতা মাটির নিচে!','VIPER আর্কাইভ'],
+  ['ফাজিলের ফাজিল, তুই কথা কম বল—নইলে নিজের কথাতেই নিজে ধরা খাবি!','ঝাড়ি বিভাগ'],
+  ['তোরে দেখে মনে হয় আলসেমিরও একটা CEO আছে—সেই পদে তুই আজীবন!','হাসির গালি বিভাগ'],
+  ['শালা বেয়াদব, তোর নাটক দেখে সিরিয়ালের ভিলেনও লজ্জায় চাকরি ছাড়বে!','গালাগালি বিভাগ'],
+  ['হারামজাদা, তোর যুক্তি শুনে ক্যালকুলেটরও নিজেকে বন্ধ করে দিতে চায়!','VIPER আর্কাইভ']
+];
+let quoteIndex = 0;
+let rotateTimer;
+function showQuote(index){
+  quoteIndex = (index + quotes.length) % quotes.length;
+  const text = document.getElementById('quoteText');
+  text.style.opacity = '0';
+  setTimeout(()=>{
+    text.textContent = quotes[quoteIndex][0];
+    document.getElementById('quoteBy').textContent = '— ' + quotes[quoteIndex][1] + ' · VIPER আর্কাইভ';
+    text.style.opacity = '1';
+  },180);
+}
+function restartRotation(){
+  clearInterval(rotateTimer);
+  rotateTimer = setInterval(()=>showQuote(quoteIndex+1),5000);
+}
+document.getElementById('quoteText').style.transition='opacity .18s ease';
+document.getElementById('nextQuote').addEventListener('click',()=>{showQuote(quoteIndex+1);restartRotation()});
+document.getElementById('copyQuote').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(quotes[quoteIndex][0]);document.getElementById('copyQuote').textContent='কপি হয়েছে ✓';}
+  catch{document.getElementById('copyQuote').textContent='কপি করা যায়নি';}
+  setTimeout(()=>document.getElementById('copyQuote').textContent='কপি করুন',1600);
+});
+restartRotation();
+
+document.getElementById('menu').addEventListener('click',()=>document.getElementById('navlinks').classList.toggle('open'));
+document.querySelectorAll('.navlinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navlinks').classList.remove('open')));
+
+function unlockDoor(){
+  const code=document.getElementById('secretCode').value.trim().toUpperCase();
+  const message=document.getElementById('doorMsg');
+  if(code==='AUR:-999'||code==='AUR999'){
+    message.textContent='☠ সংকেত মিলে গেছে! VIPER GANG-এর গোপন দরজায় স্বাগতম।';
+  }else{
+    message.textContent='ভুল সংকেত! আবার চেষ্টা করুন…';
+  }
+}
+document.getElementById('unlock').addEventListener('click',unlockDoor);
+document.getElementById('secretCode').addEventListener('keydown',e=>{if(e.key==='Enter')unlockDoor()});
+
+document.getElementById('joinForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const name=document.getElementById('joinName').value.trim();
+  const reason=document.getElementById('joinReason').value.trim();
+  if(!name){document.getElementById('joinMsg').textContent='আগে আপনার নাম লিখুন।';return;}
+  const message='VIPER GANG-এ যোগদানের আবেদন\nনাম: '+name+(reason?'\nকারণ: '+reason:'')+'\n\n— VIPER GANG ওয়েবসাইট';
+  const status=document.getElementById('joinMsg');
+  try{
+    if(navigator.share){
+      await navigator.share({title:'VIPER GANG-এ যোগদানের আবেদন',text:message});
+      status.textContent='শেয়ার মেনু খোলা হয়েছে। অ্যাডমিনকে পাঠিয়ে দিন।';
+    }else if(navigator.clipboard){
+      await navigator.clipboard.writeText(message);
+      status.textContent='আবেদনের লেখা কপি হয়েছে। অ্যাডমিনকে মেসেজে পাঠিয়ে দিন।';
+    }else{
+      status.textContent='এই ব্রাউজারে শেয়ার সুবিধা নেই। অন্য ব্রাউজার ব্যবহার করুন।';
+    }
+  }catch(err){
+    if(err.name!=='AbortError') status.textContent='শেয়ার করা যায়নি। আবার চেষ্টা করুন।';
+  }
+});
+
+</script>
+</body>
+</html>
